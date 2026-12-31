@@ -1,7 +1,7 @@
 import { Checklog } from "../models/checklog.model.js";
 import { Monitor } from "../models/monitor.model.js"
 import {asyncHandler} from "../utils/asyncHandler.js"
-import { checkWithRetry, sendAlertEmail } from "../utils/ping.js";
+import { checkWithRetry, sendTelegramAlert } from "../utils/ping.js";
 
 const runChecks = asyncHandler(async(req, res) => {
     const monitors = await Monitor.find({ tobeMonitored: true })
@@ -30,28 +30,26 @@ const saveCheckResult = async (monitor, result) => {
 
         if (monitor.consecutiveFailures >= 3 && monitor.isAlerted === false) {
             try {
-                await sendAlertEmail(monitor, "down");
+                await sendTelegramAlert(monitor, "down");
                 monitor.isAlerted = true;
             } catch (emailError) {
                 console.error(
-                    `[Alert Failure] Failed to send "down" email for monitor ID: ${monitor._id} (${monitor.name || 'Unnamed'}). ` +
+                    `[Alert Failure] Failed to send "down" Telegram alert for monitor ID: ${monitor._id} (${monitor.name || 'Unnamed'}). ` +
                     `Reason: ${emailError.message}. Code: ${emailError.code || 'N/A'}. ` +
-                    `Status remains isAlerted=false and will retry next check.`, 
-                    emailError
+                    `Status remains isAlerted=false and will retry next check.`
                 );
             }
         }
 
         if (monitor.isAlerted === true && result.status === "up") {
             try {
-                await sendAlertEmail(monitor, "up");
+                await sendTelegramAlert(monitor, "up");
                 monitor.isAlerted = false;
             } catch (emailError) {
                 console.error(
-                    `[Alert Failure] Failed to send "up" email for monitor ID: ${monitor._id} (${monitor.name || 'Unnamed'}). ` +
+                    `[Alert Failure] Failed to send "up" Telegram alert for monitor ID: ${monitor._id} (${monitor.name || 'Unnamed'}). ` +
                     `Reason: ${emailError.message}. Code: ${emailError.code || 'N/A'}. ` +
-                    `Status remains isAlerted=true and will retry next check.`, 
-                    emailError
+                    `Status remains isAlerted=true and will retry next check.`
                 );
             }
         }        
