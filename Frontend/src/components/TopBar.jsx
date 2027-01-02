@@ -12,16 +12,21 @@ export default function TopBar({ user, onLogout }) {
   };
 
   return (
-    <header className="flex items-center justify-between px-6 py-3 bg-gray-900 text-white shadow-md">
-      <span className="text-xl font-bold tracking-wide">PulsePing</span>
+    <header
+      className="flex items-center justify-between px-6 py-3 border-b"
+      style={{ backgroundColor: "#11121C", borderColor: "#23253A" }}
+    >
+      <div className="flex items-center gap-2">
+        <span className="text-lg font-bold tracking-wide text-white">PulsePing</span>
+      </div>
       <div className="flex items-center gap-4">
-        <span className="text-sm text-gray-300">{user.fullName}</span>
+        <span className="text-sm text-slate-400">{user.fullName}</span>
         <button
           type="button"
           onClick={handleLogout}
-          className="px-3 py-1.5 text-sm font-medium rounded bg-red-600 hover:bg-red-700 active:bg-red-800 transition-colors"
+          className="min-h-[40px] px-4 text-sm font-medium text-slate-200 rounded border border-slate-500 hover:border-slate-300 hover:text-white active:opacity-75 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400"
         >
-          Logout
+          Log out
         </button>
       </div>
     </header>
