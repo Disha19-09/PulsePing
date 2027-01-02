@@ -3,6 +3,7 @@ import './App.css'
 import Login from './pages/Login'
 import apiClient from './api/axios.js'
 import Dashboard from './pages/Dashboard'
+import TopBar from './components/TopBar.jsx'
 
 function App() {
   const [user , setUser] = useState(null)
@@ -58,7 +59,7 @@ function App() {
     <>
       {user ? (
           <div>
-            <p>Logged In as, {user.fullName}</p>
+            <TopBar user={user} onLogout={handleSessionExpired} />
             <Dashboard handleSessionExpired = {handleSessionExpired}/>
           </div>
       ) : (
