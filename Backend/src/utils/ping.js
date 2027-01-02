@@ -1,21 +1,10 @@
 import axios from "axios"
-import nodemailer from "nodemailer"
 
 const ALERT_TIMEOUT_MS = 5000;
 
 const validateStatus = (statusCode) => {
     return statusCode < 500
 }
-
-const getTransporter = () => {
-    return nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-            user: process.env.GMAIL_USER,
-            pass: process.env.GMAIL_APP_PASSWORD
-        }
-    });
-};
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
